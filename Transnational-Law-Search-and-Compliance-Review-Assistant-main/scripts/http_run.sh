@@ -1,9 +1,13 @@
 #!/bin/bash
-
 set -e
-# 导出环境变量
 
-WORK_DIR="${COZE_WORKSPACE_PATH:-.}"
+# 推导项目根目录
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+cd "$PROJECT_DIR"
+
+# 导出环境变量
+WORK_DIR="$PROJECT_DIR"
 PORT="${DEPLOY_RUN_PORT:-5000}"
 
 usage() {
