@@ -1,0 +1,19 @@
+[project]
+sub_id = "1329f80e"
+name = "Transnational-Law-Search"
+requires = ["python-3.12"]
+project_type = ""
+
+[preview]
+preview_enable = "disabled"
+
+[deploy]
+build = ["bash", "Transnational-Law-Search-and-Compliance-Review-Assistant-main/scripts/setup.sh"]
+run = ["bash", "Transnational-Law-Search-and-Compliance-Review-Assistant-main/scripts/http_run.sh"]
+
+[deploy.profile]
+kind = "service"
+flavor = "agent"
+
+[subprojects]
+path = ["Transnational-Law-Search-and-Compliance-Review-Assistant-main"]
