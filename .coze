@@ -1,12 +1,19 @@
 [project]
-entrypoint = "src/main.py"
+sub_id = "b833179c"
+name = "Transnational-Law-Search-and-Compliance-Review-Assistant"
 requires = ["python-3.12"]
+project_type = ""
 
-[dev]
-build = ["bash", "scripts/setup.sh"]
-run = ["bash", "scripts/http_run.sh"]
-pack = ["bash", "scripts/pack.sh"]
+[preview]
+preview_enable = "disabled"
 
 [deploy]
 build = ["bash", "scripts/setup.sh"]
 run = ["bash", "scripts/http_run.sh"]
+
+[deploy.profile]
+kind = "service"
+flavor = "web"
+
+[deploy.backend]
+enabled = true
